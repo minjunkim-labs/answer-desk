@@ -17,7 +17,7 @@
 | --- | --- |
 | `docs/adr/` | 설계 결정 기록(ADR). 번호 순서로 읽는다 |
 | `docs/agents/` | Matt 스킬이 읽는 트래커·라벨·도메인 문서 설정 |
-| `docs/agents/ops.md` | ops 규칙. 배포·SDK·비밀값을 다룰 때 읽는다 |
+| `docs/agents/ops.md` | ops 규칙. 배포·migration·데이터 삭제·SDK·비밀값을 다룰 때 읽는다 |
 | `.mise.toml` | 툴체인 판. `run`이 이 판으로 돈다 |
 | `REVIEW.md` | 리뷰 기준. 리뷰할 때만 읽는다 |
 
