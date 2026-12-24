@@ -25,7 +25,9 @@
 
 ## 민감한 파일
 
-관리 블록의 기본 민감한 파일에 더해: `db/migrate/**`(데이터 구조), `config/credentials*`·`config/master.key`(비밀값), `app/controllers/operator/**`(운영자 콘솔·인증).
+관리 블록의 기본 민감한 파일에 더해: `db/migrate/**`·`db/schema.rb`(데이터 구조), `config/credentials*`·`config/master.key`(비밀값), `app/controllers/operator/**`(운영자 콘솔·인증), `app/controllers/application_controller.rb`(모든 컨트롤러가 물려받는 요청 보호), `config/application.rb`·`config/environment*`·`config/initializers/**`(HTTPS 강제와 로그 가림 같은 보안 설정), `config/database.yml`(운영 DB 연결), `config/recurring.yml`(운영에서 저절로 도는 삭제 작업), `bin/rails`·`Rakefile`·`lib/tasks/**`·`config/boot.rb`·`test/test_helper.rb`(CI의 test가 부르는 스크립트), `config/brakeman.*`(CI 보안 검사의 설정과 예외).
+
+로그인·세션·결제 코드를 처음 더하는 PR은 그 경로를 여기에 함께 적는다. 그 PR은 소유자 병합으로 올린다.
 
 ## 배운 규칙
 
