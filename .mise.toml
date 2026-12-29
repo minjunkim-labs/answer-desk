@@ -4,3 +4,7 @@
 [tools]
 python = "3.15.2"
 ruby = "4.0.10"
+
+# 임시: Ruby 폐기 예정 경고를 CI 로그에서 읽으려고 켠다. 다음 커밋에서 지운다.
+[env]
+RUBYOPT = "-W:deprecated"
