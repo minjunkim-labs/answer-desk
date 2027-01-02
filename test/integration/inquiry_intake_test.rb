@@ -48,7 +48,9 @@ class InquiryIntakeTest < ActionDispatch::IntegrationTest
   end
 
   test "본문이 없거나 글이 아니면 접수하지 않는다" do
-    [ {}, { body: "" }, { body: { text: "글이 아닌 값" } }, { body: "가" * (Inquiry::MAX_BODY_LENGTH + 1) } ].each do |params|
+    rejected = [ {}, { body: "" }, { body: { text: "글이 아닌 값" } }, { body: "환불\u0000문의" }, { body: "가" * (Inquiry::MAX_BODY_LENGTH + 1) } ]
+
+    rejected.each do |params|
       assert_no_difference -> { Inquiry.count } do
         post api_inquiries_path, params: params, as: :json
       end
@@ -58,6 +60,14 @@ class InquiryIntakeTest < ActionDispatch::IntegrationTest
     end
 
     assert_no_enqueued_jobs
+  end
+
+  test "문의 글은 요청 로그에 남지 않게 가린다" do
+    post api_inquiries_path, params: { body: "주문자 연락처는 010-0000-0000입니다." }, as: :json
+
+    assert_response :accepted
+    assert_equal "[FILTERED]", request.filtered_parameters["body"]
+    assert_not_includes request.filtered_parameters.to_s, "010-0000-0000"
   end
 
   test "없는 문의를 물으면 404다" do

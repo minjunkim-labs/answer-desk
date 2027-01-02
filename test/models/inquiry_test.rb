@@ -15,6 +15,10 @@ class InquiryTest < ActiveSupport::TestCase
     assert Inquiry.new(body: "가" * Inquiry::MAX_BODY_LENGTH).save
   end
 
+  test "본문에 NUL 문자가 있으면 저장하지 않는다" do
+    assert_not Inquiry.new(body: "환불\u0000문의").save
+  end
+
   test "같은 문의의 처리 시작은 한 번만 성공한다" do
     same_inquiry = Inquiry.find(@inquiry.id)
 

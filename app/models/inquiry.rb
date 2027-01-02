@@ -6,6 +6,8 @@ class Inquiry < ApplicationRecord
   attr_readonly :body, :status, :answer, :handoff_reason
 
   validates :body, presence: true, length: { maximum: MAX_BODY_LENGTH }
+  # PostgreSQL의 text는 NUL 문자를 담지 못한다. 저장에서 예외가 나기 전에 거절한다.
+  validates :body, format: { without: /\0/ }
 
   # 전이 메서드는 이 호출이 행을 바꿨을 때만 true를 돌려준다.
   # false면 다른 작업이 먼저 가져갔거나 이미 끝난 문의다. 부른 쪽은 하던 일을 버린다.

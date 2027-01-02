@@ -60,6 +60,17 @@ class ProcessInquiryJobTest < ActiveJob::TestCase
     assert_equal "answered", @inquiry.reload.status
   end
 
+  test "어댑터 설정이 틀리면 문의를 처리 중으로 바꾸지 않고 실패한다" do
+    Llm.client = nil
+    mode_before = ENV["FAKE_LLM_MODE"]
+    ENV["FAKE_LLM_MODE"] = "없는 모드"
+
+    assert_raises(ArgumentError) { ProcessInquiryJob.perform_now(@inquiry.id) }
+    assert_equal "received", @inquiry.reload.status
+  ensure
+    ENV["FAKE_LLM_MODE"] = mode_before
+  end
+
   test "없는 문의의 작업은 LLM을 부르지 않고 끝난다" do
     Llm.client = llm = CountingLlm.new
 

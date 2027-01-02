@@ -15,5 +15,5 @@
 ## 문의 접수
 
 - `POST /api/inquiries`에 JSON `{"body": "문의 글"}`을 보내면 문의를 저장하고 큐에 넣은 뒤 `202`와 `id`, `status`를 돌려준다. 글이 없거나 4000자를 넘으면 `422`다.
-- `GET /api/inquiries/<id>`는 `status`, `answer`, `handoff_reason`을 돌려준다. `status`는 `received`(접수됨), `processing`(처리 중), `answered`(답변함), `handed_off`(넘김) 가운데 하나다. 뒤의 둘로 끝난 문의는 다시 바뀌지 않는다.
+- `GET /api/inquiries/<id>`는 `status`, `answer`, `handoff_reason`을 돌려준다. `handoff_reason`은 넘긴 까닭이고 지금은 `llm_timeout`(LLM 시간 초과)과 `empty_answer`(빈 응답) 둘이다. `status`는 `received`(접수됨), `processing`(처리 중), `answered`(답변함), `handed_off`(넘김) 가운데 하나다. 뒤의 둘로 끝난 문의는 다시 바뀌지 않는다.
 - LLM은 아직 가짜뿐이다. 환경 변수 `FAKE_LLM_MODE`가 `answer`(기본)면 답하고, `timeout`이나 `empty`면 실패를 흉내 내어 문의가 넘김으로 끝난다.
