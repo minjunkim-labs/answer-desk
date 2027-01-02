@@ -2,8 +2,9 @@
 
 고객 문의에 FAQ 근거로 답하거나, 근거가 부족하면 운영자에게 넘기는 RAG 답변 서비스입니다.
 
-- 상태: 설계 단계. 결정은 [docs/adr/](docs/adr/)에 있습니다. Rails 앱 골격(PostgreSQL, Solid Queue)만 있고 기능은 아직 없습니다.
-- 계획한 구성: Rails, PostgreSQL(pgvector), Solid Queue, 로컬 LLM(어댑터 뒤)
+- 상태: 설계 단계. 결정은 [docs/adr/](docs/adr/)에 있습니다. [0005](docs/adr/0005-python-fastapi-postgresql.md)에 따라 Python으로 다시 만듭니다. 지금 저장소에는 이전 결정(0002)의 Rails 앱 골격만 있고 기능은 아직 없습니다.
+- 계획한 구성: Python, FastAPI, PostgreSQL(pgvector), 문의 테이블로 만든 작업 큐, 로컬 LLM(어댑터 뒤)
+- 데이터: 서울시설공단 「공공자전거 자주하는 질문」(공공데이터포털). 출처, 이용 허락, 기준일은 데이터를 넣는 PR에서 함께 적습니다.
 
 ## 개발 환경
 
